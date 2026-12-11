@@ -11,6 +11,7 @@ set -gx PATH ~/.local/bin ~/bin $PATH
 set -gx EDITOR vim
 
 alias ls "ls --color"
+alias tst "wb timestamps"
 
 if not set -q SSH_CONNECTION
     # Local machine: use the systemd ssh-agent (SSH sessions keep the forwarded agent)
