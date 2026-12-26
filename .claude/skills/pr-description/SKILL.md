@@ -112,9 +112,18 @@ Code outside this pull request that uses what it changes.
   by name in text (a skill calling a command), configuration wiring. Name the
   ones that apply.
 
-With at least four nodes, add a Mermaid graph; above about twelve, leave it
+With at least four boxes, add a Mermaid graph; above about twelve, leave it
 out and say so. Arrows point from the code that uses something to what it
-uses; mark changed nodes.
+uses; mark changed boxes with a colour. Directly after the graph, add a
+legend in italics that says:
+
+- what a box stands for;
+- which way the arrows point;
+- what the colour of changed boxes means;
+- where to start reading this particular graph.
+
+A reader who has never seen such a graph must be able to read it from the
+legend alone.
 
 ````markdown
 ```mermaid
@@ -122,6 +131,11 @@ graph LR
   router[runs/router.py] --> service[runs/service.py] --> changed[items/service.py]:::changed
   classDef changed fill:#f96
 ```
+
+*How to read the graph: each box is a module, an arrow points from the code
+that uses something to what it uses, and orange boxes are changed in this
+pull request. Start reading at `runs/router.py` on the left, where the
+request enters.*
 ````
 
 Omit the section if no code outside the pull request uses what it changes.
