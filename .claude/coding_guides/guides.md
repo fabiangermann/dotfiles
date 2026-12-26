@@ -62,6 +62,37 @@ reduces review load.
 - A valid reason to add scope beyond the immediate requirement is a
   concrete, already-known need — not "might be useful later."
 
+### Proportionality
+
+Every behaviour costs code, tests and documentation to keep. Weigh that
+against what it buys, for each addition and for the change as a whole.
+
+- **Start from the simplest version.** Before designing, describe the
+  simplest implementation that meets the requirement, in a few lines. Every
+  part beyond it needs its own reason — a case from normal use, or one that
+  would otherwise lose data, open a security hole or give silently wrong
+  results. List the enhancements worth considering briefly next to it, one
+  line each, with a rough estimate of what each adds (code, tests, moving
+  parts), so the choice is made knowing its cost. When a design or review
+  round has added parts, check each against the simplest version again:
+  keep what has its reason, drop the rest.
+- **Weigh a case by likelihood and damage.** Handle what happens in normal
+  use, and what would lose data, open a security hole or give silently
+  wrong results. For an unlikely case whose failure is visible (an error
+  message, a failed request, a log line), the visible failure is usually
+  the proportionate outcome; at most make the message clear.
+- **Prefer one general mechanism to several special cases.** One catch that
+  turns any unexpected response into a readable error beats separate
+  handling for each odd charset, number format or header — less code, and
+  it also covers the cases nobody listed.
+- **Prefer fixes that remove or reuse.** Before adding code for a finding,
+  check whether dropping, merging or reusing something resolves it.
+- **Give the reader raw material, not digests.** When the consumer can
+  interpret it (an agent reading a report, a developer reading a log),
+  pass on what happened — the error, the response — rather than building
+  derived summaries of it. Add a digest only when the raw form has proven
+  too large or too hard to use.
+
 ## Code Review
 
 When summarizing a code review, separate findings that need my decision from findings that are minor polish — but always list them all by category. Never roll ten polish items into "and some other minor findings". I might want the full list even if none block merge.
@@ -69,6 +100,10 @@ When summarizing a code review, separate findings that need my decision from fin
 When reviewing code, check the diff against these guides rule by rule and list
 each violation. Code that a plan or brief supplied gets the same check:
 matching the plan does not make it compliant.
+
+Weigh each finding by Proportionality before proposing a fix: prefer the
+general or subtractive fix, and say when the proportionate outcome is a
+visible failure rather than new handling.
 
 ## Code Style
 
