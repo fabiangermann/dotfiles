@@ -66,12 +66,21 @@ Start the section with this line, so any reader knows how to use it:
 *For each item, decide before reading the diff: right, wrong (needs a fix), or
 unclear (check it in the code).*
 
-Then 3–8 items, prefixed Input, Output, Errors or Limits. Each item must be:
+Then up to 8 items, prefixed Input, Output, Errors or Limits. Each item must be:
 
 - **observable:** what a caller or user sees, not how the code does it;
-- **not in the spec:** check the spec before listing an item;
+- **not in the spec:** checked as described below;
 - **judgeable without the code:** someone who hasn't read the diff can decide
   whether it's right.
+
+**Check every candidate against the spec before writing the section.** Read
+the spec again with the list of candidates next to it. For each candidate,
+write down in the session either the spec line that covers it, quoted (the
+candidate is dropped), or "not in the spec", after reading the part of the
+spec that would cover it. Searching for a term only helps to find that part:
+a search without a hit does not show that an item is open, because the spec
+may say it in other words. Write only the candidates marked "not in the
+spec"; if none remain, leave the section out.
 
 An item that passes the test for a decision record belongs in a record and
 under Decisions instead.
